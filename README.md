@@ -35,7 +35,11 @@ landingpage-rzgroup/
 │   │   ├── logo-rz-group.jpg
 │   │   ├── logo-rz-second.png
 │   │   └── logo-rz-tech.jpg
-│   └── img/                      # Gambar proyek (.webp)
+│   └── img/                      # Gambar proyek (.webp) & dokumentasi servis (.jpg)
+│       ├── doc-battery.jpg
+│       ├── doc-lcd.jpg
+│       ├── doc-os.jpg
+│       ├── doc-troubleshooting.jpg
 │       ├── landing-parabolaheri.webp
 │       ├── landing-tahutempe.webp
 │       └── pos-tahutempe.webp
@@ -199,5 +203,5 @@ Website ini tidak membutuhkan proses build. Sebelum deploy:
 
 - Website: `https://group.rz-af.web.id`
 - WhatsApp: `0856-0154-6289` (`https://wa.me/6285601546289`)
-- Instagram: `@RZGroup` (`https://instagram.com/RZGroup`)
+- Instagram: `@rz.groupp_` (`https://www.instagram.com/rz.groupp_?jplx=azdvNjYwanp1Zm02`)
 - Personal Portfolio: `https://rz-af.web.id`

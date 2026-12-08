@@ -324,7 +324,7 @@
             <div class="doc-media">
               ${
                 imgSrc
-                  ? `<img src="${esc(imgSrc)}" alt="${esc(doc.imageAlt || doc.title)}" width="800" height="600" loading="lazy" decoding="async" />`
+                  ? `<img src="${esc(imgSrc)}" alt="${esc(doc.imageAlt || doc.title)}" width="576" height="432" loading="lazy" decoding="async" />`
                   : `<div class="media-placeholder">
                       <span class="icon-box icon-box--lg">${iconSvg(doc.icon)}</span>
                       <span>Placeholder foto dokumentasi</span>
