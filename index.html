@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RZ Group | Commerce. Technology. Development.</title>
+    <meta
+      name="description"
+      content="RZ Group menyediakan layanan teknologi, pengembangan software, dan solusi perangkat elektronik untuk individu serta pelaku usaha."
+    />
+    <meta name="theme-color" content="#212529" />
+    <link rel="canonical" href="https://group.rz-af.web.id/" />
+
+    <link rel="icon" type="image/png" href="./assets/brand/favicon-rz.png" />
+    <link rel="apple-touch-icon" href="./assets/brand/favicon-rz.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RZ Group" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://group.rz-af.web.id/" />
+    <meta property="og:title" content="RZ Group | Commerce. Technology. Development." />
+    <meta
+      property="og:description"
+      content="RZ Group menyediakan layanan teknologi, pengembangan software, dan solusi perangkat elektronik untuk individu serta pelaku usaha."
+    />
+    <meta property="og:image" content="https://group.rz-af.web.id/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RZ Group - Commerce. Technology. Development." />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RZ Group | Commerce. Technology. Development." />
+    <meta
+      name="twitter:description"
+      content="RZ Group menyediakan layanan teknologi, pengembangan software, dan solusi perangkat elektronik untuk individu serta pelaku usaha."
+    />
+    <meta name="twitter:image" content="https://group.rz-af.web.id/og-image.png" />
+
+    <!-- Typography: Outfit (display headings) + Plus Jakarta Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "RZ Group",
+        "url": "https://group.rz-af.web.id",
+        "description": "RZ Group menyediakan layanan teknologi, pengembangan software, dan solusi perangkat elektronik untuk individu serta pelaku usaha.",
+        "slogan": "Commerce. Technology. Development.",
+        "sameAs": [
+          "https://instagram.com/RZGroup",
+          "https://rz-af.web.id"
+        ]
+      }
+    </script>
+
+    <!-- Local deferred vendor libraries (zero CDN dependency, non-blocking) -->
+    <script defer src="./js/vendor/gsap.min.js"></script>
+    <script defer src="./js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="./js/vendor/lenis.min.js"></script>
+    <script defer src="./js/vendor/motion.min.js"></script>
+
+    <!-- Business content config & interactive application script -->
+    <script defer src="./js/data.js"></script>
+    <script defer src="./js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <!-- Navbar -->
+    <header class="site-header surface-dark" id="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-link" aria-label="RZ Group, kembali ke atas">
+          <img
+            src="./assets/brand/logo-rz-group.jpg"
+            alt=""
+            width="36"
+            height="36"
+            decoding="async"
+            class="brand-mark brand-mark--sm"
+          />
+          <span class="brand-name">RZ Group</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navigasi utama">
+          <a href="#home" class="nav-link" data-nav-link="home">Home</a>
+          <a href="#services" class="nav-link" data-nav-link="services">Services</a>
+          <a href="#projects" class="nav-link" data-nav-link="projects">Projects</a>
+          <a href="#about" class="nav-link" data-nav-link="about">About</a>
+          <a href="#contact" class="nav-link" data-nav-link="contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="btn btn--light btn--sm">Let's Talk</a>
+        </div>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Buka menu navigasi"
+        >
+          <svg
+            id="icon-menu-open"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+          <svg
+            id="icon-menu-close"
+            class="icon is-hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-nav" class="mobile-nav is-hidden">
+        <nav class="mobile-nav-inner" aria-label="Navigasi mobile">
+          <a href="#home" class="mobile-nav-link" data-mobile-nav-link>Home</a>
+          <a href="#services" class="mobile-nav-link" data-mobile-nav-link>Services</a>
+          <a href="#projects" class="mobile-nav-link" data-mobile-nav-link>Projects</a>
+          <a href="#about" class="mobile-nav-link" data-mobile-nav-link>About</a>
+          <a href="#contact" class="mobile-nav-link" data-mobile-nav-link>Contact</a>
+          <a href="#contact" class="btn btn--light btn--full mobile-nav-cta" data-mobile-nav-link>
+            Let's Talk
+          </a>
+        </nav>
+      </div>
+
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section id="home" class="hero surface-dark">
+        <div class="hero-glow" id="hero-glow" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow--dark" data-hero-reveal>
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span>Commerce. Technology. Development.</span>
+            </p>
+
+            <h1 class="hero-title" data-hero-reveal>
+              Technology Solutions.
+              <span class="hero-title-sub">
+                Built for Your Needs<span class="hero-dot">.</span>
+              </span>
+            </h1>
+
+            <p class="hero-desc" data-hero-reveal>
+              RZ Group menyediakan layanan teknologi, pengembangan software, dan solusi perangkat elektronik untuk individu serta pelaku usaha.
+            </p>
+
+            <div class="hero-actions" data-hero-reveal>
+              <a href="#services" class="btn btn--light btn--lg">Explore Our Services</a>
+              <a href="#contact" class="btn btn--outline-dark btn--lg">Contact Us</a>
+            </div>
+
+            <div class="hero-pillars" data-hero-reveal>
+              <div class="hero-pillar">
+                <span class="hero-pillar-title">RZ Tech</span>
+                <span class="hero-pillar-sub">Perbaikan laptop &amp; smartphone</span>
+              </div>
+              <div class="hero-pillar">
+                <span class="hero-pillar-title">RZ Dev</span>
+                <span class="hero-pillar-sub">Website, POS &amp; sistem bisnis</span>
+              </div>
+              <div class="hero-pillar">
+                <span class="hero-pillar-title hero-pillar-title--muted">RZ Second</span>
+                <span class="hero-pillar-sub">Jual beli &amp; cari unit bekas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" id="hero-visual">
+            <div class="hero-card">
+              <div class="hero-card-meta">
+                <span class="hero-card-label">Cuplikan Proyek RZ Dev</span>
+                <span class="hero-card-domain">tahutempe-mangodoy.web.id</span>
+              </div>
+
+              <div class="hero-shot-frame">
+                <img
+                  id="hero-shot-img"
+                  src="./assets/img/landing-tahutempe.webp"
+                  alt="Cuplikan website profil Pabrik Tahu Tempe Mang Odoy buatan RZ Dev"
+                  width="1024"
+                  height="640"
+                  fetchpriority="high"
+                  decoding="sync"
+                  class="hero-shot-img"
+                />
+              </div>
+
+              <div class="hero-quick-grid">
+                <a href="#documentation" class="hero-quick-card">
+                  <div class="hero-quick-top">
+                    <img
+                      src="./assets/brand/logo-rz-tech.jpg"
+                      alt=""
+                      width="36"
+                      height="36"
+                      decoding="async"
+                      class="hero-quick-logo"
+                    />
+                    <span class="status-inline">
+                      <span class="status-dot" aria-hidden="true"></span>
+                      Aktif
+                    </span>
+                  </div>
+                  <span class="hero-quick-title">RZ Tech</span>
+                  <span class="hero-quick-sub">Servis &amp; instalasi IT</span>
+                </a>
+
+                <a href="#projects" class="hero-quick-card hero-quick-card--emphasis">
+                  <div class="hero-quick-top">
+                    <img
+                      src="./assets/brand/logo-rz-dev.png"
+                      alt=""
+                      width="36"
+                      height="36"
+                      decoding="async"
+                      class="hero-quick-logo"
+                    />
+                    <span class="status-inline">
+                      <span class="status-dot" aria-hidden="true"></span>
+                      Aktif
+                    </span>
+                  </div>
+                  <span class="hero-quick-title">RZ Dev</span>
+                  <span class="hero-quick-sub">Web &amp; aplikasi bisnis</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Business -->
+      <section id="services" class="section section--canvas">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <p class="section-kicker">Our Business</p>
+            <h2 class="section-title">
+              Tiga lini bisnis, dengan fokus utama pada RZ Tech dan RZ Dev
+            </h2>
+            <p class="section-desc">
+              Layanan perbaikan perangkat dan pengembangan software saat ini menjadi prioritas yang aktif kami kembangkan, dilengkapi jual beli perangkat bekas di RZ Second.
+            </p>
+          </div>
+
+          <div id="services-primary" class="services-primary-grid" data-reveal-group></div>
+          <div id="services-secondary" class="services-secondary-wrap" data-reveal></div>
+
+          <noscript>
+            <p class="noscript-note">
+              Aktifkan JavaScript untuk melihat daftar layanan lengkap RZ Tech, RZ Dev, dan RZ Second.
+            </p>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- Selected Projects -->
+      <section id="projects" class="section section--surface section--bordered">
+        <div class="container">
+          <div class="section-header-row" data-reveal>
+            <div class="section-header">
+              <p class="section-kicker section-kicker--brand">
+                <img
+                  src="./assets/brand/logo-rz-dev.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  decoding="async"
+                  class="kicker-logo"
+                />
+                <span>Selected Projects</span>
+              </p>
+              <h2 class="section-title">Proyek pengembangan RZ Dev</h2>
+              <p class="section-desc">
+                Tiga proyek web yang sudah dikerjakan untuk kebutuhan operasional pencatatan usaha dan profil bisnis UMKM.
+              </p>
+            </div>
+
+            <a
+              href="https://rz-af.web.id"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-link"
+            >
+              <span>Arsip di rz-af.web.id</span>
+              <svg
+                class="icon icon--sm"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 3h6v6" />
+                <path d="M10 14 21 3" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+            </a>
+          </div>
+
+          <div id="projects-featured" class="projects-featured-wrap" data-reveal></div>
+          <div id="projects-grid" class="projects-grid" data-reveal-group></div>
+        </div>
+      </section>
+
+      <!-- Service Documentation -->
+      <section id="documentation" class="section section--canvas section--bordered">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <p class="section-kicker section-kicker--brand">
+              <img
+                src="./assets/brand/logo-rz-tech.jpg"
+                alt=""
+                width="32"
+                height="32"
+                loading="lazy"
+                decoding="async"
+                class="kicker-logo"
+              />
+              <span>Service Documentation</span>
+            </p>
+            <h2 class="section-title">Dokumentasi pekerjaan RZ Tech</h2>
+            <p class="section-desc">
+              Kategori pengerjaan rutin perbaikan dan instalasi perangkat. Foto dokumentasi asli dapat ditambahkan langsung lewat file konfigurasi data.
+            </p>
+          </div>
+
+          <div id="docs-grid" class="docs-grid" data-reveal-group></div>
+        </div>
+      </section>
+
+      <!-- RZ Second -->
+      <section id="rz-second" class="section section--surface section--bordered">
+        <div class="container">
+          <div class="second-layout">
+            <div class="second-info" data-reveal>
+              <p class="section-kicker section-kicker--brand">
+                <img
+                  src="./assets/brand/logo-rz-second.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  decoding="async"
+                  class="kicker-logo"
+                />
+                <span>RZ Second</span>
+              </p>
+              <h2 class="section-title">
+                Jual beli &amp; pencarian perangkat elektronik bekas
+              </h2>
+              <p class="section-desc" id="second-intro">
+                RZ Second melayani jual beli perangkat elektronik bekas serta pencarian laptop atau smartphone berdasarkan spesifikasi dan anggaran yang Anda tentukan.
+              </p>
+
+              <ul id="second-offerings" class="offerings-list"></ul>
+            </div>
+
+            <div class="second-catalog-col" data-reveal>
+              <div class="catalog-head">
+                <h3 class="catalog-heading">Katalog perangkat tersedia</h3>
+                <span id="second-stock-badge" class="badge">Stok kosong</span>
+              </div>
+
+              <div id="second-catalog"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why RZ Group -->
+      <section id="why-rz" class="section section--dark-elevated surface-dark">
+        <div class="container">
+          <div class="why-layout">
+            <div class="why-intro" data-reveal>
+              <p class="eyebrow eyebrow--dark">
+                <span class="eyebrow-rule eyebrow-rule--sm" aria-hidden="true"></span>
+                <span>Why RZ Group</span>
+              </p>
+              <h2 class="section-title section-title--light">
+                Standar kerja yang jelas dan realistis
+              </h2>
+              <p class="section-desc section-desc--light">
+                Empat prinsip yang kami pegang saat menangani servis perangkat maupun membangun aplikasi untuk pelanggan.
+              </p>
+            </div>
+
+            <div class="why-list-wrap" data-parallax-slow>
+              <ol id="why-list" class="why-list" data-reveal-group></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us -->
+      <section id="about" class="section section--canvas">
+        <div class="container">
+          <div class="about-layout">
+            <div class="about-copy" data-reveal>
+              <p class="section-kicker">About Us</p>
+              <h2 class="section-title about-lead" id="about-lead">
+                RZ Group adalah bisnis teknologi independen yang berfokus pada layanan IT dan pengembangan solusi digital untuk individu serta pelaku usaha.
+              </h2>
+              <div id="about-paragraphs" class="about-paragraphs"></div>
+            </div>
+
+            <div data-parallax-card>
+              <aside
+                class="about-card"
+                aria-label="Ringkasan identitas RZ Group"
+                data-reveal
+              >
+                <div class="about-card-head">
+                  <img
+                    src="./assets/brand/logo-rz-group.jpg"
+                    alt="Logo RZ Group"
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                    decoding="async"
+                    class="about-brand-logo"
+                  />
+                  <div>
+                    <h3 class="about-card-title">Identitas ringkas</h3>
+                    <p class="about-card-sub">Profil resmi RZ Group</p>
+                  </div>
+                </div>
+                <dl id="about-facts" class="facts-list"></dl>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section section--surface section--bordered">
+        <div class="container">
+          <div class="contact-panel surface-dark" id="contact-panel" data-reveal>
+            <div class="contact-head">
+              <p class="eyebrow eyebrow--dark">
+                <span class="eyebrow-rule eyebrow-rule--sm" aria-hidden="true"></span>
+                <span>Contact</span>
+              </p>
+              <h2 class="contact-title" id="contact-headline">
+                Have a project in mind? Let's talk.
+              </h2>
+              <p class="section-desc section-desc--light" id="contact-description">
+                Diskusikan kebutuhan perbaikan perangkat, pembuatan website atau aplikasi bisnis, maupun pencarian unit elektronik bekas melalui saluran di bawah ini.
+              </p>
+            </div>
+
+            <div id="contact-grid" class="contact-grid" data-reveal-group></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer surface-dark">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#home" class="brand-link" aria-label="RZ Group, kembali ke beranda">
+              <img
+                src="./assets/brand/logo-rz-group.jpg"
+                alt=""
+                width="40"
+                height="40"
+                loading="lazy"
+                decoding="async"
+                class="brand-mark brand-mark--md"
+              />
+              <span class="brand-stack">
+                <span class="brand-name">RZ Group</span>
+                <span class="brand-tagline">Commerce. Technology. Development.</span>
+              </span>
+            </a>
+
+            <p class="footer-summary">
+              Bisnis teknologi independen untuk perbaikan perangkat, pengembangan web dan aplikasi, serta jual beli elektronik bekas.
+            </p>
+            <p class="footer-domain">group.rz-af.web.id</p>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-heading">Navigasi</h2>
+            <ul class="footer-list">
+              <li><a href="#home" class="footer-link">Home</a></li>
+              <li><a href="#services" class="footer-link">Services</a></li>
+              <li><a href="#projects" class="footer-link">Projects</a></li>
+              <li><a href="#about" class="footer-link">About</a></li>
+              <li><a href="#contact" class="footer-link">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col--wide">
+            <h2 class="footer-heading">Lini Bisnis</h2>
+            <ul id="footer-lines" class="footer-list"></ul>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-heading">Saluran</h2>
+            <ul id="footer-channels" class="footer-list"></ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; <span id="copyright-year">2026</span> RZ Group. All rights reserved.
+          </p>
+          <p>Commerce. Technology. Development.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
