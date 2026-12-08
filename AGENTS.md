@@ -17,3 +17,4 @@ Always apply these skills for every task in this repository:
 - Keep all business content (services, projects, documentation, products, why, about, contact) in `js/data.js` so updates require no HTML structure edits.
 - RZ Second only covers buying/selling pre-owned devices and sourcing devices on request (no consignment / titip jual).
 - Never fabricate customer numbers, ratings, testimonials, or unverified claims.
+- After verifying any requested change in this repository, commit with a Conventional Commit message and push directly to `origin main` (never force-push without explicit confirmation).
