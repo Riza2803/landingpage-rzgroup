@@ -6,7 +6,9 @@ Always apply these skills for every task in this repository:
 - `humanizer`: natural prose without AI writing tells or em dashes.
 - `ponytail`: smallest complete change, minimal dependencies, no speculative abstractions.
 - `frontend-ui-engineering`: accessible, responsive, modular components with semantic HTML and token-based styling.
+- `ui-styling`: token-based styling, responsive mobile-first layouts, accessible component patterns, and theme contrast adapted to this repo's static HTML/CSS/JS stack.
 - `ui-ux-pro-max`: visual hierarchy, contrast, touch targets (min 44px), and static performance practices.
+- `antislop-ui` (with `antislop` core, saved mode: `after`): filter UI/visual slop, justify visual decisions, enforce layout rhythm, motion discipline, and static performance checks.
 - `antislop-copywriting` (with `antislop` core, saved mode: `after`): honest copy, real data or explicit placeholders, no fabricated stats/testimonials, numbered audit report after changes.
 
 ## Project Boundaries
