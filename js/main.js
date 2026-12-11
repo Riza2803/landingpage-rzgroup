@@ -723,14 +723,42 @@
       const target = document.querySelector(hash);
       if (!target) return;
 
+      event.preventDefault();
+
       if (lenisInstance && !prefersReducedMotion()) {
-        event.preventDefault();
         lenisInstance.scrollTo(target, { offset: -headerHeight });
-        if (window.history && window.history.pushState) {
-          window.history.pushState(null, '', hash);
-        }
+      } else {
+        const targetTop =
+          hash === '#home'
+            ? 0
+            : Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight);
+        window.scrollTo({
+          top: targetTop,
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        });
+      }
+
+      if (hash === '#main-content') {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+
+      // Jaga kolom URL tetap bersih tanpa fragment #section
+      if (window.location.hash && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
     });
+
+    // Bersihkan fragment #section bila halaman dibuka lewat tautan ber-hash
+    if (window.location.hash && window.history && window.history.replaceState) {
+      window.addEventListener(
+        'load',
+        () => {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        },
+        { once: true },
+      );
+    }
   }
 
   /* ------------------------------------------------------------------------
