@@ -115,9 +115,12 @@
         const isDark = line.surface === 'dark';
         const href = safeUrl(line.ctaHref) || '#contact';
         const logoSrc = safeUrl(line.logo);
+        const pricingHtml = line.pricingNote
+          ? `<p class="service-pricing-note">${esc(line.pricingNote)}</p>`
+          : '';
         const mediaBadge = logoSrc
           ? `<span class="brand-tile ${isDark ? 'brand-tile--dark' : ''}">
-              <img src="${esc(logoSrc)}" alt="${esc(line.logoAlt || `Logo ${line.name}`)}" width="64" height="64" loading="lazy" decoding="async" />
+              <img src="${esc(logoSrc)}" alt="${esc(line.logoAlt || `Logo ${line.name}`)}" width="64" height="64" decoding="async" />
             </span>`
           : `<span class="icon-box ${isDark ? 'icon-box--dark' : ''}">${iconSvg(line.icon)}</span>`;
         return `
@@ -152,6 +155,7 @@
             </div>
 
             <div class="service-card-foot">
+              ${pricingHtml}
               <a href="${esc(href)}" class="btn ${isDark ? 'btn--light' : 'btn--dark'}">
                 ${esc(line.ctaLabel)}
               </a>
@@ -166,7 +170,7 @@
       const secLogoSrc = safeUrl(secondaryLine.logo);
       const secBadge = secLogoSrc
         ? `<span class="brand-tile brand-tile--sm">
-            <img src="${esc(secLogoSrc)}" alt="${esc(secondaryLine.logoAlt || `Logo ${secondaryLine.name}`)}" width="56" height="56" loading="lazy" decoding="async" />
+            <img src="${esc(secLogoSrc)}" alt="${esc(secondaryLine.logoAlt || `Logo ${secondaryLine.name}`)}" width="56" height="56" decoding="async" />
           </span>`
         : `<span class="icon-box icon-box--sm">${iconSvg(secondaryLine.icon)}</span>`;
       secondaryWrap.innerHTML = `
@@ -221,11 +225,10 @@
             alt="${esc(featured.imageAlt)}"
             width="${Number(featured.imageWidth) || 512}"
             height="${Number(featured.imageHeight) || 512}"
-            loading="lazy"
             decoding="async"
             class="${featured.imageFit === 'contain' ? 'project-logo-img' : 'parallax-img'}"
           />`
-        : `<div class="media-placeholder">${iconSvg('imageOff', 'icon--lg')}<span>Placeholder screenshot proyek</span></div>`;
+        : `<div class="media-placeholder">${iconSvg('imageOff', 'icon--lg')}<span>Pratinjau proyek belum tersedia</span></div>`;
 
       featuredWrap.innerHTML = `
         <article class="project-featured">
@@ -248,8 +251,8 @@
             <div class="project-foot">
               ${
                 href
-                  ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(featured.urlLabel || 'View Project')}: ${esc(featured.name)}" class="btn btn--dark">
-                      <span>${esc(featured.urlLabel || 'View Project')}</span>
+                  ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(featured.urlLabel || 'Lihat Proyek')}: ${esc(featured.name)}" class="btn btn--dark">
+                      <span>${esc(featured.urlLabel || 'Lihat Proyek')}</span>
                       ${iconSvg('external', 'icon--sm')}
                     </a>`
                   : `<span class="project-status">${esc(featured.statusNote || 'URL proyek belum tersedia')}</span>`
@@ -274,12 +277,11 @@
                       alt="${esc(project.imageAlt)}"
                       width="${Number(project.imageWidth) || 1024}"
                       height="${Number(project.imageHeight) || 640}"
-                      loading="lazy"
                       decoding="async"
                       class="parallax-img"
                       data-parallax-img
                     />`
-                  : `<div class="media-placeholder">${iconSvg('imageOff', 'icon--lg')}<span>Placeholder screenshot proyek</span></div>`
+                  : `<div class="media-placeholder">${iconSvg('imageOff', 'icon--lg')}<span>Pratinjau proyek belum tersedia</span></div>`
               }
             </div>
 
@@ -298,8 +300,8 @@
               <div class="project-foot">
                 ${
                   href
-                    ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(project.urlLabel || 'View Project')}: ${esc(project.name)}" class="btn btn--dark">
-                        <span>${esc(project.urlLabel || 'View Project')}</span>
+                    ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(project.urlLabel || 'Lihat Proyek')}: ${esc(project.name)}" class="btn btn--dark">
+                        <span>${esc(project.urlLabel || 'Lihat Proyek')}</span>
                         ${iconSvg('external', 'icon--sm')}
                       </a>`
                     : `<span class="project-status">${esc(project.statusNote || 'URL proyek belum tersedia')}</span>`
@@ -324,10 +326,10 @@
             <div class="doc-media">
               ${
                 imgSrc
-                  ? `<img src="${esc(imgSrc)}" alt="${esc(doc.imageAlt || doc.title)}" width="576" height="432" loading="lazy" decoding="async" />`
+                  ? `<img src="${esc(imgSrc)}" alt="${esc(doc.imageAlt || doc.title)}" width="576" height="432" decoding="async" />`
                   : `<div class="media-placeholder">
                       <span class="icon-box icon-box--lg">${iconSvg(doc.icon)}</span>
-                      <span>Placeholder foto dokumentasi</span>
+                      <span>Foto dokumentasi belum tersedia</span>
                     </div>`
               }
               <span class="doc-number">${esc(doc.number)}</span>
@@ -371,18 +373,44 @@
       .join('');
 
     const available = (sec.products || []).filter((p) => p && p.available);
+    const req = sec.requestService || {};
     badgeEl.textContent =
-      available.length === 0 ? 'Stok kosong' : `${available.length} unit tersedia`;
+      available.length === 0
+        ? req.badgeLabel || 'Pre-Order / Request Unit'
+        : `${available.length} unit tersedia`;
 
     if (available.length === 0) {
-      const ctaHref = safeUrl(sec.emptyState.ctaHref) || '#contact';
+      const ctaHref = safeUrl(req.ctaHref) || 'https://wa.me/6285601546289';
+      const isExternal = ctaHref.startsWith('http');
+      const stepsHtml = Array.isArray(req.steps) && req.steps.length
+        ? `<ol class="request-steps">
+            ${req.steps
+              .map(
+                (step, idx) => `
+              <li class="request-step">
+                <span class="request-step-num">${String(idx + 1).padStart(2, '0')}</span>
+                <span class="request-step-text">${esc(step)}</span>
+              </li>`,
+              )
+              .join('')}
+          </ol>`
+        : '';
+
       catalogEl.innerHTML = `
-        <div role="status" class="empty-state">
-          <span class="icon-box icon-box--lg">${iconSvg('package', 'icon--lg')}</span>
-          <h4 class="empty-state-title">${esc(sec.emptyState.heading)}</h4>
-          <p class="empty-state-desc">${esc(sec.emptyState.description)}</p>
-          <div class="empty-state-action">
-            <a href="${esc(ctaHref)}" class="btn btn--dark">${esc(sec.emptyState.ctaLabel)}</a>
+        <div class="request-panel">
+          <div class="request-panel-head">
+            <span class="icon-box icon-box--lg">${iconSvg('package', 'icon--lg')}</span>
+            <div>
+              <h4 class="request-panel-title">${esc(req.heading || 'Pencarian & Pemesanan Unit Bekas Sesuai Bujet')}</h4>
+              <p class="request-panel-desc">${esc(req.description || '')}</p>
+            </div>
+          </div>
+          ${stepsHtml}
+          <div class="request-panel-action">
+            <a href="${esc(ctaHref)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''} class="btn btn--dark">
+              <span>${esc(req.ctaLabel || 'Ajukan Pencarian Unit via WhatsApp')}</span>
+              ${isExternal ? iconSvg('external', 'icon--sm') : ''}
+            </a>
           </div>
         </div>
       `;
@@ -399,8 +427,8 @@
                 <div class="product-media">
                   ${
                     imgSrc
-                      ? `<img src="${esc(imgSrc)}" alt="${esc(product.imageAlt || product.name)}" width="800" height="600" loading="lazy" decoding="async" />`
-                      : `<div class="media-placeholder">${iconSvg('imageOff', 'icon--lg')}<span>Placeholder foto unit</span></div>`
+                      ? `<img src="${esc(imgSrc)}" alt="${esc(product.imageAlt || product.name)}" width="800" height="600" decoding="async" />`
+                      : `<div class="media-placeholder">${iconSvg('imageOff', 'icon--lg')}<span>Foto unit belum tersedia</span></div>`
                   }
                 </div>
                 <div class="product-body">
@@ -481,7 +509,7 @@
               <div>
                 <div class="contact-card-top">
                   <span class="contact-icon">${iconSvg(channel.id)}</span>
-                  ${channel.isPlaceholder ? '<span class="badge badge--dark">Placeholder</span>' : ''}
+                  ${channel.isPlaceholder ? '<span class="badge badge--dark">Segera hadir</span>' : ''}
                 </div>
                 <h3 class="contact-label">${esc(channel.label)}</h3>
                 <p class="contact-value">${esc(channel.displayValue)}</p>
@@ -526,7 +554,7 @@
           const href = safeUrl(channel.url);
           return href
             ? `<li><a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="footer-link">${esc(channel.label)}</a></li>`
-            : `<li><span class="footer-muted">${esc(channel.label)} (placeholder)</span></li>`;
+            : `<li><span class="footer-muted">${esc(channel.label)} (belum tersedia)</span></li>`;
         })
         .join('');
     }
@@ -544,6 +572,7 @@
   function initMobileMenu() {
     const toggleBtn = document.getElementById('mobile-menu-toggle');
     const mobileNav = document.getElementById('mobile-nav');
+    const mobileTemplate = document.getElementById('mobile-nav-template');
     const openIcon = document.getElementById('icon-menu-open');
     const closeIcon = document.getElementById('icon-menu-close');
     if (!toggleBtn || !mobileNav || !openIcon || !closeIcon) return;
@@ -558,6 +587,12 @@
       closeIcon.classList.toggle('is-hidden', !isOpen);
 
       if (isOpen) {
+        if (mobileTemplate && mobileNav.children.length === 0) {
+          mobileNav.appendChild(mobileTemplate.content.cloneNode(true));
+          mobileNav.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+            link.addEventListener('click', () => setOpen(false));
+          });
+        }
         mobileNav.classList.remove('is-hidden');
         if (!prefersReducedMotion() && hasMotion()) {
           try {
@@ -572,6 +607,9 @@
         }
       } else {
         mobileNav.classList.add('is-hidden');
+        if (mobileTemplate) {
+          mobileNav.innerHTML = '';
+        }
         if (restoreFocus) toggleBtn.focus();
       }
     };
@@ -579,10 +617,6 @@
     toggleBtn.addEventListener('click', () => {
       const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
       setOpen(!currentlyOpen);
-    });
-
-    mobileNav.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
-      link.addEventListener('click', () => setOpen(false));
     });
 
     document.addEventListener('keydown', (event) => {
@@ -601,8 +635,17 @@
   function initActiveNav() {
     const header = document.getElementById('site-header');
     const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
-    const trackedIds = ['home', 'services', 'projects', 'about', 'contact'];
-    const sections = trackedIds
+    const trackedMap = {
+      home: 'home',
+      services: 'services',
+      documentation: 'services',
+      'rz-second': 'services',
+      projects: 'projects',
+      'why-rz': 'about',
+      about: 'about',
+      contact: 'contact',
+    };
+    const sections = Object.keys(trackedMap)
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -632,7 +675,7 @@
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]) {
-          setActive(visible[0].target.id);
+          setActive(trackedMap[visible[0].target.id] || visible[0].target.id);
         }
       },
       { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] },
@@ -701,16 +744,15 @@
     const hasST = hasScrollTrigger();
     if (hasST) gsap.registerPlugin(window.ScrollTrigger);
 
-    // 1. Hero crisp staggered entrance (never hides LCP image)
+    // 1. Hero crisp staggered entrance (content remains visible at opacity 1 on load)
     const heroItems = document.querySelectorAll('[data-hero-reveal]');
     if (heroItems.length) {
       gsap.from(heroItems, {
-        y: 20,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
+        y: 12,
+        duration: 0.5,
+        stagger: 0.06,
         ease: 'power3.out',
-        clearProps: 'transform,opacity',
+        clearProps: 'transform',
       });
     }
 
@@ -814,10 +856,10 @@
       if (!img) return;
       gsap.fromTo(
         img,
-        { scale: 1.09, yPercent: -4.5 },
+        { scale: 1.04, yPercent: -2 },
         {
-          scale: 1.09,
-          yPercent: 4.5,
+          scale: 1.04,
+          yPercent: 2,
           ease: 'none',
           scrollTrigger: {
             trigger: frame,
@@ -829,17 +871,16 @@
       );
     });
 
-    // 4. Clean scroll-triggered reveals (once: true so content remains readable)
+    // 4. Subtle scroll-triggered settle (never hides initial content with opacity: 0)
     document.querySelectorAll('[data-reveal]').forEach((el) => {
       gsap.from(el, {
-        y: 22,
-        opacity: 0,
-        duration: 0.6,
+        y: 14,
+        duration: 0.5,
         ease: 'power2.out',
-        clearProps: 'transform,opacity',
+        clearProps: 'transform',
         scrollTrigger: {
           trigger: el,
-          start: 'top 90%',
+          start: 'top 92%',
           once: true,
         },
       });
@@ -849,15 +890,14 @@
       const items = group.querySelectorAll('[data-reveal-item]');
       if (!items.length) return;
       gsap.from(items, {
-        y: 22,
-        opacity: 0,
-        duration: 0.58,
-        stagger: 0.08,
+        y: 14,
+        duration: 0.48,
+        stagger: 0.06,
         ease: 'power2.out',
-        clearProps: 'transform,opacity',
+        clearProps: 'transform',
         scrollTrigger: {
           trigger: group,
-          start: 'top 90%',
+          start: 'top 92%',
           once: true,
         },
       });
